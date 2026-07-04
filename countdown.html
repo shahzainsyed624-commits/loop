@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown</title>
+</head>
+<body>
+    <input type="number" id="countNumber" placeholder="Enter a number">
+    <button id="countdownBtn">Start Countdown</button>
+    <div id="countResult"></div>
+
+    <script>
+        let countNumberInput = document.getElementById("countNumber");
+        let countdownBtn = document.getElementById("countdownBtn");
+        let countResultDiv = document.getElementById("countResult");
+
+        function startCountdown() {
+            let num = Number(countNumberInput.value);
+            let output = "";
+
+            for(let i = num; i >= 1; i--) {
+                output = output + i + "<br>";
+            }
+
+            countResultDiv.innerHTML = output;
+            console.log("Countdown from:", num);
+        }
+
+        countdownBtn.addEventListener("click", startCountdown);
+    </script>
+</body>
+</html>

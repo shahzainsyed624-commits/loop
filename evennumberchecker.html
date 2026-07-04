@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Even Numbers</title>
+</head>
+<body>
+    <input  id="numberInput" placeholder="Enter a number">
+    <button id="showEvenBtn">Show Even</button>
+    <div id="evenResult"></div>
+
+    <script>
+        let numberInput = document.getElementById("numberInput");
+        let showEvenBtn = document.getElementById("showEvenBtn");
+        let evenResultDiv = document.getElementById("evenResult");
+
+        function showEven() {
+            let num = Number(numberInput.value);
+            let output = "";
+
+            for(let i = 1; i <= num; i++) {
+                if(i % 2 === 0) {
+                    output = output + i + " ";
+                }
+            }
+
+            evenResultDiv.innerHTML = "Even Numbers: " + output;
+            console.log("Even numbers till:", num);
+            console.log(output);
+        }
+
+        showEvenBtn.addEventListener("click", showEven);
+    </script>
+</body>
+</html>
